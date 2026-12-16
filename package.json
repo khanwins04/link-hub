@@ -1,0 +1,19 @@
+{
+  "name": "personal-link-hub",
+  "version": "1.0.0",
+  "description": "Zamonaviy, tezkor va kengaytirishga qulay Personal Link Hub (HTML/CSS/JS + ixtiyoriy Node.js & MongoDB backend)",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

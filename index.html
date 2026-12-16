@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azizbek Karimov — Raqamli yechimlar va Bento markaz</title>
+  <meta
+    name="description"
+    content="Veb-tizimlar me’mori va dasturchi Azizbek Karimovning shaxsiy havolalar markazi: portfolio, loyihalar, amaliy maqolalar va qulay aloqa."
+  />
+  <meta name="author" content="Azizbek Karimov" />
+  <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#050811" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / Ijtimoiy tarmoqlar uchun meta teglar -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Azizbek Karimov — Raqamli yechimlar va Bento markaz" />
+  <meta
+    property="og:description"
+    content="Portfolio, ochiq kodli loyihalar, amaliy maqolalar va hamkorlik uchun yagona shaxsiy havolalar markazi."
+  />
+  <meta property="og:image" content="./public/og-preview.svg" />
+  <meta property="og:url" content="https://example.com" />
+
+  <!-- Twitter / X karta teglari -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Azizbek Karimov — Raqamli yechimlar va Bento markaz" />
+  <meta
+    name="twitter:description"
+    content="Portfolio, ochiq kodli loyihalar, amaliy maqolalar va hamkorlik uchun yagona shaxsiy havolalar markazi."
+  />
+  <meta name="twitter:image" content="./public/og-preview.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Birinchi chizilishdan oldin mavzuni aniqlash (sakrashsiz yuklanish) -->
+  <script>
+    (function () {
+      var STORAGE_KEY = 'linkhub_theme_preference';
+      var saved = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {}
+      var pref = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+      var systemDark =
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var resolved = pref === 'system' ? (systemDark ? 'dark' : 'light') : pref;
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.setAttribute('data-theme-pref', pref);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Asosiy kontentga o‘tish</a>
+
+  <!-- Aurora nurlari, setka va shisha shovqin teksturasi -->
+  <div class="page-backdrop" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--1"></div>
+    <div class="aurora-orb aurora-orb--2"></div>
+    <div class="aurora-orb aurora-orb--3"></div>
+    <div class="page-grid"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar" aria-label="Sahifa boshqaruvi">
+      <div class="brand-pill" aria-label="Shaxsiy markaz">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-label" class="brand-label">Shaxsiy markaz</span>
+      </div>
+      <div class="top-actions">
+        <div id="share-button-root"></div>
+        <div id="theme-toggle-root"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="hub-workspace" tabindex="-1">
+      <aside class="hub-sidebar" aria-label="Profil va ijtimoiy tarmoqlar">
+        <section id="profile-header-root" aria-label="Profil ma’lumotlari"></section>
+        <section id="social-row-root" aria-label="Ijtimoiy tarmoqlar"></section>
+      </aside>
+
+      <div class="hub-main-bento">
+        <section id="category-filter-root" aria-label="Havolalar toifalari"></section>
+        <section id="links-list-root" class="links-region" aria-label="Bento havolalar panjarasi" aria-live="polite"></section>
+      </div>
+    </main>
+
+    <footer id="hub-footer" class="hub-footer">
+      <p id="footer-text"></p>
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-region" role="region" aria-live="polite" aria-label="Bildirishnomalar"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

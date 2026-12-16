@@ -1,0 +1,1198 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* ==========================================================================
+   1. Aurora chuqurlik, me’moriy setka va SVG Shovqin (Noise Texture)
+   ========================================================================== */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  will-change: transform;
+}
+
+.aurora-orb--1 {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  left: -120px;
+  background: var(--aurora-1);
+  animation: auroraDrift1 18s ease-in-out infinite alternate;
+}
+
+.aurora-orb--2 {
+  width: 520px;
+  height: 520px;
+  top: 22%;
+  right: -140px;
+  background: var(--aurora-2);
+  animation: auroraDrift2 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb--3 {
+  width: 480px;
+  height: 480px;
+  bottom: -160px;
+  left: 28%;
+  background: var(--aurora-3);
+  animation: auroraDrift3 24s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(70px, 45px, 0) scale(1.1); }
+}
+
+@keyframes auroraDrift2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-60px, 60px, 0) scale(1.08); }
+}
+
+@keyframes auroraDrift3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(40px, -55px, 0) scale(1.12); }
+}
+
+.page-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 24%, #000 32%, transparent 100%);
+}
+
+/* Haqiqiy SVG fractalNoise teksturasi */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ==========================================================================
+   2. Klaviatura navigatsiyasi va asosiy qobiq
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.app-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   3. Shisha yuqori boshqaruv paneli
+   ========================================================================== */
+.top-bar {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--inner-specular);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn-pill:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.theme-btn:hover {
+  color: var(--text-primary);
+}
+
+.theme-btn[aria-pressed='true'] {
+  background: var(--bg-surface-solid);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.theme-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ==========================================================================
+   4. BENTO WORKSPACE (Mobil: 1 ustun -> Desktop: 2 ustun asimmetrik Bento)
+   ========================================================================== */
+.hub-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.hub-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hub-main-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   5. Shisha Profil Kartasi (3D Tilt + Live Time + Highlights + CTA)
+   ========================================================================== */
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translate3d(0, var(--ty, 0px), 0);
+  transition: box-shadow var(--transition-base), border-color var(--transition-fast);
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-secondary), transparent);
+  opacity: 0.85;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  box-shadow: 0 14px 32px -8px var(--accent-glow);
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+  border: 3px solid var(--bg-surface-solid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-weight: 800;
+  user-select: none;
+}
+
+.verified-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  border: 2.5px solid var(--bg-surface-solid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.verified-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-badge-status);
+  border: 1px solid var(--border-status);
+  color: var(--text-badge-status);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-dot);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: pulse-dot 2.3s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.5625rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.profile-headline {
+  margin: 4px 0 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.profile-bio {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.profile-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+}
+
+.profile-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.profile-meta-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.profile-highlights {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+  padding: 11px 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.highlight-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+}
+
+.highlight-item + .highlight-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--border-subtle);
+}
+
+.highlight-value {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.highlight-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.profile-cta-wrap {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.btn-cta-primary {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent) 0%, #1d4ed8 100%);
+  color: var(--text-on-accent);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.btn-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -8px var(--accent-glow);
+  filter: brightness(1.07);
+}
+
+.btn-cta-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   6. Bento Ijtimoiy Tarmoq Katakchalari
+   ========================================================================== */
+.social-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.social-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  text-decoration: none;
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.social-link:hover {
+  color: var(--social-accent, var(--accent));
+  background: var(--bg-glass-hover);
+  border-color: var(--social-accent, var(--border-strong));
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--shadow-glass-hover);
+}
+
+.social-link svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==========================================================================
+   7. Toifalar filtri (Shisha pill track)
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  scrollbar-width: none;
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 0 auto;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+}
+
+.filter-tab[aria-selected='true'] {
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.71875rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. BENTO GRID va 3D TILT SHISHA KARTALARI
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  perspective: 1200px;
+}
+
+@keyframes bentoReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translate3d(0, var(--ty, 0px), 0) scale(var(--sc, 1));
+  will-change: transform;
+  animation: bentoReveal 380ms var(--ease-spring) backwards;
+  animation-delay: calc(var(--stagger, 0) * 45ms);
+  transition:
+    box-shadow var(--transition-base),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.bento-card--featured {
+  background: var(--bg-featured);
+}
+
+.bento-card:hover {
+  border-color: var(--card-accent, var(--border-strong));
+  box-shadow: var(--shadow-glass-hover);
+}
+
+/* Kursor ortidan yuruvchi radial spotlight va shisha yaltirashi */
+.bento-spotlight,
+.bento-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.bento-spotlight {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--card-accent, #3b82f6) 22%, transparent),
+    transparent 65%
+  );
+}
+
+.bento-glare {
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.14) 48%,
+    transparent 70%
+  );
+  transform: translateX(var(--gx, -30%));
+}
+
+.bento-card:hover .bento-spotlight,
+.profile-card:hover .bento-spotlight {
+  opacity: 1;
+}
+
+.bento-card:hover .bento-glare {
+  opacity: 0.65;
+}
+
+/* Bento karta yuqori qatori */
+.bento-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bento-top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bento-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--card-accent, #3b82f6) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent, #3b82f6) 32%, transparent);
+  color: var(--card-accent, var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.bento-card:hover .bento-icon {
+  transform: scale(1.07);
+  background: var(--card-accent, var(--accent));
+  color: #ffffff;
+}
+
+.bento-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bento-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--card-accent, #3b82f6) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent, #3b82f6) 24%, transparent);
+  color: var(--card-accent, var(--accent));
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bento-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.bento-card:hover .bento-arrow {
+  color: #ffffff;
+  background: var(--card-accent, var(--accent));
+  border-color: transparent;
+  transform: translate(2px, -2px);
+}
+
+.bento-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Bento karta kontenti va mini-vizual blok */
+.bento-content-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.bento-card--wide .bento-content-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.bento-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bento-title {
+  margin: 0;
+  font-size: 1.03125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.bento-desc {
+  margin: 0;
+  font-size: 0.84375rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.bento-meta-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.bento-meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--card-accent, var(--accent));
+}
+
+/* ==========================================================================
+   9. Bento Mini-Vizual Kompozitsiyalar (Portfolio, Taqvim, Kod, Karkas...)
+   ========================================================================== */
+.bento-visual {
+  position: relative;
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+/* Portfolio mini-brauzer maketi */
+.vis-portfolio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vis-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vis-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.45;
+}
+
+.vis-browser-cards {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 8px;
+}
+
+.vis-mock-block {
+  height: 52px;
+  border-radius: 9px;
+  padding: 8px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.vis-line {
+  height: 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--card-accent, #3b82f6) 55%, transparent);
+}
+
+.vis-line--muted {
+  width: 65%;
+  background: var(--border-subtle);
+}
+
+/* GitHub faollik matritsasi */
+.vis-heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.vis-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--card-accent, #8b5cf6) 14%, transparent);
+}
+
+.vis-cell--l2 {
+  background: color-mix(in srgb, var(--card-accent, #8b5cf6) 40%, transparent);
+}
+
+.vis-cell--l3 {
+  background: color-mix(in srgb, var(--card-accent, #8b5cf6) 75%, transparent);
+}
+
+/* Taqvim uchrashuv vaqtlari */
+.vis-calendar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.vis-slot {
+  padding: 7px 4px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.vis-slot--active {
+  background: color-mix(in srgb, var(--card-accent, #10b981) 18%, transparent);
+  border-color: color-mix(in srgb, var(--card-accent, #10b981) 45%, transparent);
+  color: var(--card-accent, #10b981);
+}
+
+/* Arxitektura qatlamlari (Startap karkasi) */
+.vis-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vis-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Bo‘sh va xato holatlari */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
+}
+
+/* Pastki qism */
+.hub-footer {
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.hub-footer p {
+  margin: 0;
+}
+
+/* Bildirishnoma (Toast) */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: calc(100% - 32px);
+  max-width: 420px;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-toast);
+  color: var(--text-toast);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-glass-hover);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.toast svg {
+  width: 18px;
+  height: 18px;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   10. Responsivlik (Mobil -> Planshet -> Desktop Bento)
+   ========================================================================== */
+.share-label-short {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .top-bar {
+    gap: 6px;
+    padding: 5px 6px;
+  }
+
+  .top-actions {
+    gap: 6px;
+  }
+
+  .brand-pill {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .btn-pill {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+
+  .theme-btn {
+    width: 27px;
+    height: 26px;
+  }
+
+  .share-label-full {
+    display: none;
+  }
+
+  .share-label-short {
+    display: inline;
+  }
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding: 22px 24px 56px;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bento-card--wide {
+    grid-column: span 2;
+  }
+
+  .bento-card--wide .bento-content-wrap {
+    grid-template-columns: 1.25fr 0.95fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .hub-workspace {
+    grid-template-columns: 356px 1fr;
+    gap: 24px;
+  }
+
+  .hub-sidebar {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .aurora-orb {
+    animation: none;
+  }
+
+  .bento-card,
+  .profile-card {
+    transform: none !important;
+  }
+}

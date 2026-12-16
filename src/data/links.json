@@ -1,0 +1,224 @@
+{
+  "brandLabel": "Shaxsiy markaz",
+  "seo": {
+    "title": "Azizbek Karimov — Raqamli yechimlar va Bento markaz",
+    "description": "Veb-tizimlar me’mori va dasturchi Azizbek Karimovning shaxsiy havolalar markazi: portfolio, loyihalar, amaliy maqolalar va qulay aloqa.",
+    "ogImage": "./public/og-preview.svg",
+    "canonicalUrl": "https://example.com"
+  },
+  "profile": {
+    "name": "Azizbek Karimov",
+    "handle": "@azizbek.uz",
+    "initials": "AK",
+    "avatarUrl": "./public/avatar.svg",
+    "verified": true,
+    "headline": "Veb-tizimlar me’mori va dasturchi",
+    "bio": "Murakkab g‘oyalarni tezkor, nafis va barqaror veb-ilovalarga aylantiraman. Har bir loyihada shaffof jarayon, toza kod va foydalanuvchi qulayligini birinchi o‘ringa qo‘yaman.",
+    "location": "Toshkent, O‘zbekiston",
+    "timezone": "Asia/Tashkent",
+    "availability": {
+      "active": true,
+      "label": "Yangi loyihalar va maslahatlar uchun ochiqman"
+    },
+    "highlights": [
+      { "value": "6+ yil", "label": "Amaliy tajriba" },
+      { "value": "35+", "label": "Muvaffaqiyatli loyiha" },
+      { "value": "24 soat", "label": "Ichida javob" }
+    ],
+    "primaryAction": {
+      "label": "Bepul suhbat belgilash",
+      "url": "https://cal.com",
+      "icon": "calendar"
+    }
+  },
+  "socials": [
+    {
+      "id": "social-github",
+      "platform": "GitHub",
+      "label": "GitHub sahifam",
+      "url": "https://github.com",
+      "icon": "github",
+      "brandColor": "#a78bfa"
+    },
+    {
+      "id": "social-telegram",
+      "platform": "Telegram",
+      "label": "Telegram kanalim",
+      "url": "https://t.me",
+      "icon": "telegram",
+      "brandColor": "#38bdf8"
+    },
+    {
+      "id": "social-linkedin",
+      "platform": "LinkedIn",
+      "label": "LinkedIn profilim",
+      "url": "https://linkedin.com",
+      "icon": "linkedin",
+      "brandColor": "#60a5fa"
+    },
+    {
+      "id": "social-x",
+      "platform": "X",
+      "label": "X sahifam",
+      "url": "https://x.com",
+      "icon": "x",
+      "brandColor": "#94a3b8"
+    },
+    {
+      "id": "social-youtube",
+      "platform": "YouTube",
+      "label": "YouTube kanalim",
+      "url": "https://youtube.com",
+      "icon": "youtube",
+      "brandColor": "#fb7185"
+    },
+    {
+      "id": "social-email",
+      "platform": "Pochta",
+      "label": "Elektron pochta orqali yozish",
+      "url": "mailto:hello@example.com",
+      "icon": "mail",
+      "brandColor": "#34d399"
+    }
+  ],
+  "categories": [
+    { "id": "all", "label": "Barchasi" },
+    { "id": "featured", "label": "Asosiy" },
+    { "id": "projects", "label": "Loyihalar" },
+    { "id": "content", "label": "Foydali" },
+    { "id": "contact", "label": "Bog‘lanish" }
+  ],
+  "links": [
+    {
+      "id": "portfolio",
+      "title": "Portfolio va tanlangan ishlar",
+      "description": "Bizneslar uchun yaratilgan veb-platformalar, tezkor interfeyslar va real natijalar sharhi.",
+      "url": "https://example.com/portfolio",
+      "icon": "globe",
+      "category": "featured",
+      "section": "Asosiy yo‘nalishlar",
+      "featured": true,
+      "bento": "wide",
+      "visual": "portfolio",
+      "accentColor": "#3b82f6",
+      "tag": "Tavsiya",
+      "metaBadge": "12 ta loyiha • Veb va Mobil",
+      "enabled": true
+    },
+    {
+      "id": "consulting",
+      "title": "Bepul tanishuv suhbati",
+      "description": "Loyihangiz g‘oyasi va texnik yechimlari yuzasidan 30 daqiqa xotirjam fikr almashamiz.",
+      "url": "https://cal.com",
+      "icon": "calendar",
+      "category": "contact",
+      "section": "Asosiy yo‘nalishlar",
+      "featured": true,
+      "bento": "square",
+      "visual": "calendar",
+      "accentColor": "#10b981",
+      "tag": "30 daqiqa",
+      "metaBadge": "Qulay vaqtni tanlang",
+      "enabled": true
+    },
+    {
+      "id": "open-source",
+      "title": "Ochiq kodli ishlanmalar",
+      "description": "Jamoalar kundalik ishida foydalanishi uchun tayyor shablonlar va yengil UI qismlari.",
+      "url": "https://github.com",
+      "icon": "code",
+      "category": "projects",
+      "section": "Loyihalar va yechimlar",
+      "featured": false,
+      "bento": "square",
+      "visual": "code",
+      "accentColor": "#8b5cf6",
+      "tag": "GitHub",
+      "metaBadge": "Ochiq manba",
+      "enabled": true
+    },
+    {
+      "id": "saas-starter",
+      "title": "Tezkor startap karkasi",
+      "description": "Yangi raqamli mahsulotni ortiqcha vaqt yo‘qotmasdan, ishonchli va kengaytirishga qulay poydevor bilan boshlash uchun.",
+      "url": "https://example.com/starter-kit",
+      "icon": "layers",
+      "category": "projects",
+      "section": "Loyihalar va yechimlar",
+      "featured": false,
+      "bento": "wide",
+      "visual": "layers",
+      "accentColor": "#06b6d4",
+      "tag": "Yangi talqin",
+      "metaBadge": "Modulli arxitektura • API tayyor",
+      "enabled": true
+    },
+    {
+      "id": "tech-blog",
+      "title": "Muhandislik kundaligi",
+      "description": "Toza arxitektura, tizim tezligini oshirish va zamonaviy veb-dasturlash bo‘yicha maqolalar.",
+      "url": "https://example.com/blog",
+      "icon": "book",
+      "category": "content",
+      "section": "Bilim va kontent",
+      "featured": false,
+      "bento": "square",
+      "visual": "article",
+      "accentColor": "#f59e0b",
+      "tag": "Maqolalar",
+      "metaBadge": "O‘zbek tilida",
+      "enabled": true
+    },
+    {
+      "id": "telegram-channel",
+      "title": "Telegram — Tahlillar",
+      "description": "Haftalik qisqa kuzatuvlar, sinovdan o‘tgan manbalar va amaliy xulosalar.",
+      "url": "https://t.me",
+      "icon": "telegram",
+      "category": "content",
+      "section": "Bilim va kontent",
+      "featured": false,
+      "bento": "square",
+      "visual": "telegram",
+      "accentColor": "#0ea5e9",
+      "tag": "Kanal",
+      "metaBadge": "Haftalik eslatmalar",
+      "enabled": true
+    },
+    {
+      "id": "resume",
+      "title": "Tarjimai hol va tajriba",
+      "description": "Hamkorlik tarixi, texnik ko‘nikmalar va asosiy yo‘nalishlar ixcham ko‘rinishda.",
+      "url": "https://example.com/cv.pdf",
+      "icon": "briefcase",
+      "category": "contact",
+      "section": "Aloqa va ma’lumot",
+      "featured": false,
+      "bento": "square",
+      "visual": "cv",
+      "accentColor": "#6366f1",
+      "tag": "PDF",
+      "metaBadge": "Yangilangan hujjat",
+      "enabled": true
+    },
+    {
+      "id": "direct-email",
+      "title": "Elektron pochta orqali yozish",
+      "description": "Savollaringiz yoki hamkorlik takliflaringiz bo‘lsa, bemalol xat yozing.",
+      "url": "mailto:hello@example.com",
+      "icon": "mail",
+      "category": "contact",
+      "section": "Aloqa va ma’lumot",
+      "featured": false,
+      "bento": "square",
+      "visual": "mail",
+      "accentColor": "#10b981",
+      "tag": "Aloqa",
+      "metaBadge": "hello@example.com",
+      "enabled": true
+    }
+  ],
+  "footer": {
+    "text": "Ishonch va sifatga asoslangan raqamli hamkorlik"
+  }
+}
