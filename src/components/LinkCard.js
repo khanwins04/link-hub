@@ -1,4 +1,5 @@
 import { getIcon } from '../utils/icons.js';
+import { attachTiltPhysics } from '../utils/tiltPhysics.js';
 import { isSafeUrl } from './SocialRow.js';
 
 /**
@@ -65,7 +66,7 @@ function buildBentoVisual(visual) {
 }
 
 /**
- * Shadcn-style havola kartasini yaratadi.
+ * 3D Tilt va shisha effektli Bento havola kartasini yaratadi.
  * @param {object} link
  * @param {number} index
  * @param {boolean} forceWide
@@ -92,6 +93,17 @@ export function createLinkCard(link, index = 0, forceWide = false) {
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
   }
+
+  // Kursor yorug‘ligi va shisha yaltirashi qatlamlari
+  const spotlight = document.createElement('div');
+  spotlight.className = 'bento-spotlight';
+  spotlight.setAttribute('aria-hidden', 'true');
+
+  const glare = document.createElement('div');
+  glare.className = 'bento-glare';
+  glare.setAttribute('aria-hidden', 'true');
+
+  card.append(spotlight, glare);
 
   // Yuqori qator: Ikonka + Teg + Tashqi havola o‘qi (↗)
   const top = document.createElement('div');
@@ -164,6 +176,12 @@ export function createLinkCard(link, index = 0, forceWide = false) {
     metaFoot.append(dot, metaText);
     card.appendChild(metaFoot);
   }
+
+  attachTiltPhysics(card, {
+    maxTilt: isWide ? 4.5 : 7,
+    lift: -4,
+    scale: 1.012,
+  });
 
   return card;
 }
