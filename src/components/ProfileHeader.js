@@ -1,5 +1,4 @@
 import { getIcon } from '../utils/icons.js';
-import { attachTiltPhysics } from '../utils/tiltPhysics.js';
 import { isSafeUrl } from './SocialRow.js';
 
 let clockIntervalId = null;
@@ -25,7 +24,7 @@ function formatLocalTime(timeZone = 'Asia/Tashkent') {
 }
 
 /**
- * Shisha effektli, jonli vaqt va 3D tiltli Profil kartasini chizadi.
+ * Shadcn-style profil kartasini jonli mahalliy vaqt bilan chizadi.
  * @param {HTMLElement} container
  * @param {object} profile
  */
@@ -38,11 +37,6 @@ export function renderProfileHeader(container, profile = {}) {
 
   const card = document.createElement('div');
   card.className = 'profile-card';
-
-  const spotlight = document.createElement('div');
-  spotlight.className = 'bento-spotlight';
-  spotlight.setAttribute('aria-hidden', 'true');
-  card.appendChild(spotlight);
 
   // Avatar + tasdiqlash belgisi
   const avatarWrapper = document.createElement('div');
@@ -228,6 +222,5 @@ export function renderProfileHeader(container, profile = {}) {
     card.appendChild(ctaWrap);
   }
 
-  attachTiltPhysics(card, { maxTilt: 3.5, lift: -2, scale: 1.005 });
   container.appendChild(card);
 }
